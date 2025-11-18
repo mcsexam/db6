@@ -1,0 +1,22 @@
+policies 
+db.policies.insertMany([{polid:1, name:"Komal Jeevan", type:"Yearly", premium:12000}, {polid:2, name:"ChildSecure", type:"Monthly", premium:1500}, {polid:3, name:"HealthPlus", type:"Half Yearly", premium:6000}, {polid:4, name:"LifeSaver", type:"Monthly", premium:1800}, {polid:5, name:"SecureLife", type:"Yearly", premium:20000}])
+
+customers 
+db.customers.insertMany([{cid:1, name:"Amit", policy:"Komal Jeevan"}, {cid:2, name:"Sneha", policy:"ChildSecure"}, {cid:3, name:"Patil", policy:"HealthPlus"}, {cid:4, name:"Mehar", policy:"Komal Jeevan"}, {cid:5, name:"Ajay", policy:"LifeSaver"}])
+
+3) Queries
+a) List details of customers having "Komal Jeevan" policy
+
+db.customers.find({policy:"Komal Jeevan"})
+
+b) Display average premium amount
+
+db.policies.aggregate([{ $group: { _id: null, avgPremium: { $avg: "$premium" } } }])
+
+c) Increase premium by 5% for "Monthly" type policies
+
+db.policies.updateMany({type:"Monthly"}, { $mul: { premium: 1.05 } })
+
+d) Count customers having "Half yearly" policy
+
+db.customers.count({policy:"HealthPlus"})
